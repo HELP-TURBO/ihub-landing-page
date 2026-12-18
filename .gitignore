@@ -1,0 +1,25 @@
+# dependências
+/node_modules
+
+# build do Next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# variáveis de ambiente (nunca versionar valores reais)
+.env
+.env*.local
+
+# arquivos originais extraídos do zip
+/_source
+
+# sistema / logs
+.DS_Store
+Thumbs.db
+npm-debug.log*
+.vercel
+
+# configuração local do Claude Code (servidores de preview, worktrees)
+/.claude/

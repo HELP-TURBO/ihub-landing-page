@@ -1,0 +1,23 @@
+#!/bin/sh
+# Bloqueia o push de branches fora do padrão do time.
+# Permitido: main e ihub-<nome-da-alteracao> (minúsculas, números e hífens).
+# Criar no padrão: npm run branch -- nome da alteracao
+
+padrao='^ihub-[a-z0-9]+(-[a-z0-9]+)*$'
+erro=0
+
+while read -r _local_ref _local_sha remote_ref _remote_sha; do
+  case "$remote_ref" in
+    refs/heads/*) branch="${remote_ref#refs/heads/}" ;;
+    *) continue ;;
+  esac
+  [ "$branch" = "main" ] && continue
+  if ! printf '%s' "$branch" | grep -Eq "$padrao"; then
+    echo "push recusado: a branch \"$branch\" não segue o padrão ihub-<nome-da-alteracao>." >&2
+    echo "  Crie no padrão com: npm run branch -- nome da alteracao" >&2
+    echo "  Ou renomeie a atual: git branch -m ihub-nome-da-alteracao" >&2
+    erro=1
+  fi
+done
+
+exit $erro

@@ -1,0 +1,250 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/* ---------- Identidade visual (idêntica ao site original) ---------- */
+@theme {
+  --color-noite: #070a13;
+  --color-marinho: #0a112d;
+  --color-marinho-2: #232d46;
+  --color-royal: #1f4693;
+  --color-creme: #f3ebd8;
+  --color-papel: #fff;
+  --color-ouro: #ebc989;
+  --color-ouro-claro: #f3d8a4;
+  --color-estrela: #f5b921;
+  --color-nevoa: #c9d0e0;
+  --color-ardosia: #4a5270;
+
+  --radius-botao: 999px;
+  --radius-foto: 24px;
+}
+
+/* Fontes carregadas pelo next/font (arquivos Inter e Inter Tight originais) */
+@theme inline {
+  --font-titulo: var(--font-inter-tight), "Inter Tight Variable", system-ui, sans-serif;
+  --font-texto: var(--font-inter), "Inter Variable", system-ui, sans-serif;
+}
+
+@utility conteudo {
+  width: 100%;
+  max-width: calc(1160px + 4rem);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 80px;
+  }
+
+  /* Sem Lenis (ex.: movimento reduzido), mantém a rolagem suave nativa. */
+  html:not(.lenis) {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-texto);
+    color: var(--color-marinho);
+    background: var(--color-creme);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    overflow-x: clip;
+
+    @media (width >= 64rem) {
+      font-size: 1.125rem;
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titulo);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    line-height: 1.05;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-royal);
+    outline-offset: 3px;
+  }
+
+  .sobre-noite :focus-visible {
+    outline-color: var(--color-ouro);
+  }
+}
+
+@layer components {
+  .brilho {
+    background-image: radial-gradient(60rem 34rem at 22% 12%, var(--color-marinho-2), transparent 70%);
+  }
+
+  .vidro {
+    position: relative;
+    background: linear-gradient(#ffffff17, #ffffff08);
+    box-shadow: inset 0 0 0 1px #ffffff1a;
+
+    @media (width < 48rem) {
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      background: #111626d1;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 18% auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--color-ouro), transparent);
+      opacity: 0.75;
+    }
+  }
+
+  .palco {
+    background:
+      radial-gradient(62% 46% at 50% 42%, #3b4a78, #0000 72%),
+      linear-gradient(#131b36, #0b1126);
+  }
+
+  .aparelho {
+    animation: aparelho-entra 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .passo-abre {
+    animation: passo-abre 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .opcao {
+    background-color: #ffffff0d;
+    box-shadow: inset 0 0 0 1px #c9d0e06b;
+    transition:
+      background-color 0.15s,
+      box-shadow 0.15s,
+      color 0.15s;
+
+    &:hover {
+      background-color: #ffffff1f;
+    }
+
+    &[aria-pressed="true"] {
+      background-color: var(--color-ouro);
+      box-shadow: none;
+      color: var(--color-marinho);
+    }
+  }
+
+  .duvida summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .trilho {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .janela::backdrop {
+    background: #070a13b8;
+  }
+
+  .rota {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .sobe {
+        animation: sobe linear both;
+        animation-timeline: view();
+        animation-range: entry entry 55%;
+      }
+
+      .rota {
+        animation: rota linear both;
+        animation-timeline: view();
+        animation-range: entry 60% contain 40%;
+      }
+    }
+  }
+
+  /* Texto das páginas legais */
+  .documento {
+    h2 {
+      font-size: 1.3125rem;
+      line-height: 1.25;
+      font-weight: 700;
+      margin: 2.25rem 0 0.5rem;
+    }
+
+    p,
+    ul {
+      margin: 0 0 0.75rem;
+    }
+
+    ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+    }
+
+    li + li {
+      margin-top: 0.25rem;
+    }
+
+    a {
+      color: var(--color-royal);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+}
+
+@keyframes aparelho-entra {
+  0% {
+    opacity: 0;
+    transform: translate(28px) rotate(3deg) scale(0.96);
+  }
+}
+
+@keyframes passo-abre {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes sobe {
+  0% {
+    transform: translateY(36px);
+  }
+}
+
+@keyframes rota {
+  0% {
+    stroke-dashoffset: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
