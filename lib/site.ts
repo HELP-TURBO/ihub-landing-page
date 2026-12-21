@@ -5,6 +5,9 @@
  */
 
 const WHATSAPP_PADRAO = "5542988706948";
+const URL_PADRAO = "https://www.ihubiphones.com.br";
+const GTM_PADRAO = "GTM-MGWJM78J";
+const producao = process.env.NODE_ENV === "production";
 
 function lerWhatsapp(): string {
   const valor = (process.env.NEXT_PUBLIC_WHATSAPP_NUMERO ?? "").replace(/\D/g, "");
@@ -19,19 +22,22 @@ function formatarTelefone(numero: string): string {
     : `(${ddd}) ${resto.slice(0, 4)}-${resto.slice(4)}`;
 }
 
+/** Em produção, sem valor válido (ou com localhost), usa o domínio oficial. */
 function lerUrlSite(): string {
   const valor = process.env.NEXT_PUBLIC_SITE_URL;
   try {
     const url = new URL(valor ?? "");
-    if (url.protocol === "https:" || url.protocol === "http:") {
+    const local = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+    if ((url.protocol === "https:" || url.protocol === "http:") && !(producao && local)) {
       return url.origin;
     }
   } catch {}
-  return "http://localhost:3000";
+  return producao ? URL_PADRAO : "http://localhost:3000";
 }
 
+/** Em produção, vazio usa o contêiner oficial; "off" desativa. Em desenvolvimento, vazio desativa. */
 function lerGtm(): string {
-  const valor = (process.env.NEXT_PUBLIC_GTM_ID ?? "").trim();
+  const valor = (process.env.NEXT_PUBLIC_GTM_ID ?? "").trim() || (producao ? GTM_PADRAO : "");
   return /^GTM-[A-Z0-9]+$/.test(valor) ? valor : "";
 }
 

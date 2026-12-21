@@ -3,6 +3,10 @@
  * Só roda no navegador. Tudo que vem da URL é filtrado por lista de chaves
  * permitidas e higienizado antes de ir para o dataLayer, para que parâmetros
  * maliciosos (ex.: ?utm_source=<script>) não cheguem a tags do GTM.
+ *
+ * Com a recusa dos cookies, o essencial continua: visita, clique no WhatsApp,
+ * botão, página e campanha (UTM). Saem os cookies de anúncio e os códigos
+ * individuais de clique (gclid, fbclid).
  */
 import { gtmAtivo, site } from "./site";
 
@@ -22,6 +26,9 @@ const CHAVES_ORIGEM = [
   "gclid",
 ] as const;
 
+/** Identificam o clique de uma pessoa: não são guardados nem enviados ao dataLayer após a recusa. */
+const CHAVES_INDIVIDUAIS: ReadonlySet<string> = new Set(["fbclid", "gclid"]);
+
 const TAMANHO_MAXIMO = 150;
 
 function higienizar(valor: unknown): string {
@@ -35,7 +42,9 @@ function higienizar(valor: unknown): string {
 
 function filtrarOrigem(fonte: Record<string, unknown>): Record<string, string> {
   const resultado: Record<string, string> = {};
+  const recusado = lerConsentimento() === "recusado";
   for (const chave of CHAVES_ORIGEM) {
+    if (recusado && CHAVES_INDIVIDUAIS.has(chave)) continue;
     const valor = higienizar(fonte[chave]);
     if (valor) resultado[chave] = valor;
   }
@@ -123,11 +132,29 @@ function estadoConsentimento(escolha: Escolha | null) {
   };
 }
 
+const COOKIES_MEDICAO = /^(_gcl|_ga|_gid|_fbp|_fbc)/;
+
+/** Apaga o que um aceite anterior gravou: cookies de medição e códigos individuais de clique. */
+function limparIdentificadores(): void {
+  const partes = window.location.hostname.split(".");
+  const dominios = partes.map((_, i) => `; domain=${partes.slice(i).join(".")}`);
+  for (const cookie of document.cookie.split(";")) {
+    const nome = cookie.split("=")[0].trim();
+    if (!COOKIES_MEDICAO.test(nome)) continue;
+    for (const dominio of ["", ...dominios]) document.cookie = `${nome}=; max-age=0; path=/${dominio}`;
+  }
+  try {
+    // lerOrigem já descarta os códigos individuais quando a escolha é "recusado".
+    sessionStorage.setItem("origem", JSON.stringify(lerOrigem()));
+  } catch {}
+}
+
 export function salvarConsentimento(escolha: Escolha): void {
   try {
     localStorage.setItem(CHAVE_COOKIES, escolha);
   } catch {}
   gtag("consent", "update", estadoConsentimento(escolha));
+  if (escolha === "recusado") limparIdentificadores();
   evento("consentimento_atualizado", { consentimento: escolha });
   window.dispatchEvent(new Event(EVENTO_MUDOU));
 }

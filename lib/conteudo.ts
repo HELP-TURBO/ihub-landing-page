@@ -259,7 +259,8 @@ export const rodape = {
 
 export const avisoCookies = {
   titulo: "Aviso de cookies",
-  texto: "Usamos cookies para medir os anúncios que trazem você até aqui.",
+  texto:
+    "Usamos cookies para medir os anúncios que trazem você até aqui. Se recusar, registramos só a visita e os cliques, sem cookies.",
   politica: "Saiba mais",
   aceitar: "Aceitar",
   recusar: "Recusar",
