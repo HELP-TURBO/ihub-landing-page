@@ -25,9 +25,9 @@ fica pública em `/indexnow-key.txt` por definição do protocolo. Nunca coloque
 
 | Variável | Para que serve | Padrão |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Domínio final (canônico, Open Graph, sitemap) | `http://localhost:3000` |
+| `NEXT_PUBLIC_SITE_URL` | Domínio final (canônico, Open Graph, sitemap) | `https://www.ihubiphones.com.br` em produção; `http://localhost:3000` em desenvolvimento |
 | `NEXT_PUBLIC_WHATSAPP_NUMERO` | WhatsApp da loja, só dígitos com 55 + DDD | `5542988706948` |
-| `NEXT_PUBLIC_GTM_ID` | Google Tag Manager (`GTM-XXXXXXX`). Vazio = sem medição e sem aviso de cookies | vazio |
+| `NEXT_PUBLIC_GTM_ID` | Google Tag Manager (`GTM-XXXXXXX`). `off` = sem medição e sem aviso de cookies | `GTM-MGWJM78J` em produção; desativado em desenvolvimento |
 | `NEXT_PUBLIC_PERMITIR_INDEXACAO` | `true` libera Google, Bing e robôs de IA; qualquer outro valor bloqueia no `robots.txt` e mantém `noindex` | `false` |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Código da meta de verificação do Google Search Console | vazio |
 | `NEXT_PUBLIC_BING_SITE_VERIFICATION` | Código da meta `msvalidate.01` do Bing Webmaster Tools | vazio |
@@ -58,6 +58,19 @@ Dados estruturados, `llms.txt`, robôs de IA, sitemap e o passo a passo para ind
   (o `proxy.ts` serve `/foco/<foco>` sem mudar a URL; já saem prontas do servidor)
 - `/politica-de-privacidade` e `/termos-de-uso` — também abrem em janela na landing
 - `/privacidade.html` → redireciona para a política (endereço antigo)
+
+## Medição (Google Tag Manager e Google Ads)
+
+- Contêiner `GTM-MGWJM78J`, conta do Google Ads `AW-18643136261`. A tag do Google Ads
+  é carregada pelo GTM; não cole o `gtag.js` na página, para não contar em dobro.
+- Todo botão ou link de WhatsApp da landing usa `LinkWhatsapp`/`BotaoWhatsapp`, que envia o evento
+  `clique_whatsapp` ao `dataLayer` (com `origem`, `posicao`, `foco`, `cta` e UTMs).
+- No GTM, o acionador de evento personalizado `clique_whatsapp` dispara a conversão
+  "Clique WhatsApp iHub" do Google Ads. Se renomear o evento no código, renomeie no GTM.
+
+- Cookies: aceitar libera os cookies de anúncio. Recusar os nega, apaga os já gravados e
+  tira `gclid`/`fbclid` do `dataLayer`. A visita e o clique seguem para o Google sem cookies
+  (Consent Mode v2 avançado), e o Google Ads pode estimar parte dessas conversões.
 
 ## Onde editar
 

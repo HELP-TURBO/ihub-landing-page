@@ -22,6 +22,8 @@ const csp = [
     "https://www.google-analytics.com",
     "https://googleads.g.doubleclick.net",
     "https://www.googleadservices.com",
+    "https://www.google.com",
+    "https://pagead2.googlesyndication.com",
     "https://connect.facebook.net",
   ]
     .filter(Boolean)
@@ -34,8 +36,12 @@ const csp = [
     "https://*.google-analytics.com",
     "https://*.analytics.google.com",
     "https://*.googletagmanager.com",
+    "https://ad.doubleclick.net",
     "https://*.g.doubleclick.net",
+    "https://google.com",
     "https://*.google.com",
+    "https://www.googleadservices.com",
+    "https://pagead2.googlesyndication.com",
     "https://www.google.com.br",
     "https://www.facebook.com",
     "https://connect.facebook.net",

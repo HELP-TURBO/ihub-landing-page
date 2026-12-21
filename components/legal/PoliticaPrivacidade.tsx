@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 
-export const POLITICA_ATUALIZADA_EM = "18/12/2026";
+export const POLITICA_ATUALIZADA_EM = "21/12/2026";
 
 const e = site.endereco;
 const linkWhats = `https://wa.me/${site.whatsapp}`;
@@ -38,21 +38,32 @@ export function PoliticaPrivacidade({ dentroDeJanela = false }: { dentroDeJanela
       <p>
         Quando a medição está ativa, o site mostra um aviso e pergunta se você aceita. Com o seu aceite, ferramentas
         de empresas como Google e Meta podem usar cookies para contar visitas e cliques vindos de anúncios. Se você
-        recusar, o armazenamento de cookies de anúncio e análise fica negado, mas essas ferramentas ainda podem
-        receber sinais sem cookies, como o registro de um clique.
+        recusar, os cookies de anúncio e análise não são gravados, e os que um aceite anterior tenha gravado são
+        apagados.
+      </p>
+      <p>
+        Mesmo com a recusa, ou antes da sua escolha, o essencial é registrado sem cookies: a visita, o toque em um
+        botão de WhatsApp, qual botão e página foram usados e a campanha de origem. Esses sinais podem ser enviados
+        ao Google com dados técnicos da conexão, como endereço IP, tipo de navegador e endereço da página aberta (que
+        pode conter o código do anúncio em que você clicou).
       </p>
       <p>Você pode mudar de ideia em “Preferências de cookies”, no rodapé da página.</p>
 
       <h2>O que fica no seu navegador</h2>
       <p>
         O site guarda a sua escolha sobre cookies e, até você fechar a aba, o endereço do anúncio ou link que trouxe
-        você até aqui (parâmetros de campanha, como utm_source). Nada disso identifica você pelo nome.
+        você até aqui (parâmetros de campanha, como utm_source). Se você recusar os cookies, o código individual do
+        clique no anúncio não fica guardado. Nada disso identifica você pelo nome.
       </p>
 
       <h2>Por que tratamos esses dados</h2>
       <ul>
         <li>
           <strong>Medição de anúncios com cookies:</strong> com o seu consentimento (art. 7º, I, da LGPD).
+        </li>
+        <li>
+          <strong>Registro essencial de visitas e cliques, sem cookies:</strong> por legítimo interesse em saber se o
+          site e os anúncios funcionam (art. 7º, IX).
         </li>
         <li>
           <strong>Atendimento pelo WhatsApp, avaliação e venda:</strong> para os procedimentos que antecedem e
