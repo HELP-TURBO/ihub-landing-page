@@ -37,8 +37,15 @@ export function ProvedorConsentimento({ children }: { children: ReactNode }) {
 }
 
 const BOTAO =
-  "min-h-11 flex-1 cursor-pointer rounded-botao border border-marinho px-5 text-[0.9375rem] font-semibold text-marinho hover:bg-marinho/5 sm:flex-none sm:min-w-32";
+  "min-h-12 w-full cursor-pointer rounded-botao px-5 text-[0.9375rem] font-semibold transition-colors md:min-h-11 md:w-auto md:min-w-32";
+const BOTAO_RECUSAR = `${BOTAO} border border-marinho text-marinho hover:bg-marinho/5`;
+// Mesmas cores dos botões de WhatsApp (CORES.ouro em BotaoWhatsapp.tsx).
+const BOTAO_ACEITAR = `${BOTAO} bg-ouro text-marinho hover:bg-ouro-claro`;
 
+/**
+ * Tarja fixa no rodapé da tela. Enquanto está aberta, a BarraMobile (botão fixo
+ * do WhatsApp) fica escondida para as duas não se sobreporem.
+ */
 function AvisoCookies() {
   const { fecharAviso } = useConsentimento();
   const escolher = (escolha: Escolha) => {
@@ -48,24 +55,24 @@ function AvisoCookies() {
 
   return (
     <>
-      <div aria-hidden="true" className="h-36 bg-noite sm:h-20" />
+      <div aria-hidden="true" className="h-44 bg-noite md:h-24" />
       <section
         data-aviso
         aria-label={avisoCookies.titulo}
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-marinho/15 bg-papel pt-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom))]"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-marinho/15 bg-papel pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))]"
       >
-        <div className="conteudo flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="conteudo flex flex-col gap-3.5 md:flex-row md:items-center md:justify-between md:gap-8">
           <p className="text-[0.9375rem] leading-snug">
             {avisoCookies.texto}{" "}
             <LinkDocumento documento="privacidade" className="text-royal underline underline-offset-4">
               {avisoCookies.politica}
             </LinkDocumento>
           </p>
-          <div className="flex shrink-0 gap-3">
-            <button type="button" className={BOTAO} onClick={() => escolher("recusado")}>
+          <div className="flex shrink-0 flex-col-reverse gap-2.5 md:flex-row md:gap-3">
+            <button type="button" className={BOTAO_RECUSAR} onClick={() => escolher("recusado")}>
               {avisoCookies.recusar}
             </button>
-            <button type="button" className={BOTAO} onClick={() => escolher("aceito")}>
+            <button type="button" className={BOTAO_ACEITAR} onClick={() => escolher("aceito")}>
               {avisoCookies.aceitar}
             </button>
           </div>
